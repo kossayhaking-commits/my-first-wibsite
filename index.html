@@ -2,9 +2,78 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>موقعي الأول</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        input[type="email"] {
+            width: 90%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #2ea44f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #2c974b;
+        }
+        #welcome-screen {
+            display: none;
+            font-size: 40px;
+            font-weight: bold;
+            color: #222;
+        }
+    </style>
 </head>
 <body>
-    <h1>مرحباً بكم في موقعي الأول!</h1>
+
+    <div class="login-box" id="login-screen">
+        <h2>تسجيل الدخول</h2>
+        <p>أدخل بريدك الإلكتروني للمتابعة</p>
+        <form onsubmit="enterSite(event)">
+            <input type="email" id="email" placeholder="example@email.com" required>
+            <button type="submit">دخول</button>
+        </form>
+    </div>
+
+    <div id="welcome-screen">
+        مرحبا يا شلاكة
+    </div>
+
+    <script>
+        function enterSite(event) {
+            event.preventDefault();
+            document.getElementById('login-screen').style.display = 'none';
+            document.body.style.backgroundColor = '#ffffff';
+            document.getElementById('welcome-screen').style.display = 'block';
+        }
+    </script>
+
 </body>
 </html>
